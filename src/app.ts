@@ -2,6 +2,7 @@ import express, { type Express, type Request, type Response } from 'express';
 import { drizzle } from 'drizzle-orm/postgres';
 import { sql } from 'drizzle-orm';
 import { env } from './env.js';
+
 export const app: Express = express();
 export const dbUrl = env.NODE_ENV === 'test' ? env.TEST_DATABASE_URL : env.DATABASE_URL;
 if (env.NODE_ENV === 'test' && !dbUrl.endsWith('_test')) {
